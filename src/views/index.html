@@ -7,59 +7,66 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Tela de Login [US01] -->
-  <section id="login-screen" class="login-wrapper">
+  <section id="login-screen" class="login-wrapper" aria-labelledby="titulo-login">
     <div class="login-card">
       <div class="brand">
         <span class="badge">SENAI PE • Belo Jardim</span>
-        <h1>TechOS</h1>
-        <p>Gestão de Assistência Técnica & Ordens de Serviço</p>
+        <h1 id="titulo-login">TechOS</h1>
+        <p>Gestão de Assistência Técnica &amp; Ordens de Serviço</p>
       </div>
       <form id="form-login">
-        <label>E-mail corporativo
-          <input type="email" id="login-email" value="admin@techos.com" required>
-        </label>
-        <label>Senha
-          <input type="password" id="login-senha" value="Admin@2026" required>
-        </label>
+        <div class="field-group">
+          <label for="login-email">E-mail corporativo</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" value="admin@techos.com" required>
+        </div>
+        <div class="field-group">
+          <label for="login-senha">Senha de acesso</label>
+          <input type="password" id="login-senha" name="senha" autocomplete="current-password" value="Admin@2026" required>
+        </div>
         <button type="submit" class="btn btn-primary btn-block">Entrar no Sistema</button>
-        <p id="login-erro" class="msg-erro"></p>
+        <p id="login-erro" class="msg-erro" role="alert" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <!-- Painel Principal -->
   <div id="app-screen" class="hidden">
     <header class="topbar">
       <div class="topbar-brand">
         <strong>TechOS</strong>
         <span id="user-info"></span>
       </div>
-      <nav class="tabs">
-        <button class="tab-btn active" data-tab="tab-os">Ordens de Serviço</button>
-        <button class="tab-btn" data-tab="tab-clientes">Clientes</button>
-        <button class="tab-btn" data-tab="tab-equipamentos">Equipamentos</button>
-        <button id="btn-logout" class="btn btn-outline">Sair</button>
+      <nav class="tabs" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" data-tab="tab-os">Ordens de Serviço</button>
+        <button type="button" class="tab-btn" data-tab="tab-clientes">Clientes</button>
+        <button type="button" class="tab-btn" data-tab="tab-equipamentos">Equipamentos</button>
+        <button type="button" id="btn-logout" class="btn btn-outline">Sair</button>
       </nav>
     </header>
 
     <main class="container">
-      <!-- Indicadores Dashboard [US06] -->
-      <section class="kpis">
+      <section class="kpis" aria-label="Indicadores de Ordens de Serviço">
         <div class="kpi-card kpi-aberta"><span>Abertas</span><strong id="kpi-abertas">0</strong></div>
         <div class="kpi-card kpi-andamento"><span>Em Andamento</span><strong id="kpi-andamento">0</strong></div>
         <div class="kpi-card kpi-concluida"><span>Concluídas</span><strong id="kpi-concluidas">0</strong></div>
         <div class="kpi-card kpi-faturamento"><span>Faturamento</span><strong id="kpi-faturamento">R$ 0,00</strong></div>
       </section>
 
-      <!-- Aba Ordens de Serviço [US04 / US05] -->
-      <section id="tab-os" class="tab-content">
+      <section id="tab-os" class="tab-content" aria-labelledby="titulo-nova-os">
         <div class="card">
-          <h2>Nova Ordem de Serviço</h2>
+          <h2 id="titulo-nova-os">Nova Ordem de Serviço</h2>
           <form id="form-os" class="grid-form">
-            <select id="os-cliente" required><option value="">Selecione o Cliente...</option></select>
-            <select id="os-equipamento" required><option value="">Selecione o Equipamento...</option></select>
-            <input type="text" id="os-defeito" placeholder="Defeito relatado pelo cliente..." required>
+            <div class="field-group">
+              <label for="os-cliente">Cliente</label>
+              <select id="os-cliente" required><option value="">Selecione o Cliente...</option></select>
+            </div>
+            <div class="field-group">
+              <label for="os-equipamento">Equipamento</label>
+              <select id="os-equipamento" required><option value="">Selecione o Equipamento...</option></select>
+            </div>
+            <div class="field-group">
+              <label for="os-defeito">Defeito relatado</label>
+              <input type="text" id="os-defeito" placeholder="Descreva o problema..." required>
+            </div>
             <button type="submit" class="btn btn-primary">Abrir OS</button>
           </form>
         </div>
@@ -67,12 +74,15 @@
         <div class="card">
           <div class="card-header">
             <h2>Ordens de Serviço Cadastradas</h2>
-            <select id="filtro-status">
-              <option value="">Todos os Status</option>
-              <option value="ABERTA">Abertas</option>
-              <option value="EM_ANDAMENTO">Em Andamento</option>
-              <option value="CONCLUIDA">Concluídas</option>
-            </select>
+            <div class="field-group">
+              <label for="filtro-status" class="sr-only">Filtrar por status</label>
+              <select id="filtro-status" aria-label="Filtrar ordens de serviço por status">
+                <option value="">Todos os Status</option>
+                <option value="ABERTA">Abertas</option>
+                <option value="EM_ANDAMENTO">Em Andamento</option>
+                <option value="CONCLUIDA">Concluídas</option>
+              </select>
+            </div>
           </div>
           <div class="table-responsive">
             <table>
@@ -87,14 +97,22 @@
         </div>
       </section>
 
-      <!-- Aba Clientes [US02] -->
-      <section id="tab-clientes" class="tab-content hidden">
+      <section id="tab-clientes" class="tab-content hidden" aria-labelledby="titulo-novo-cliente">
         <div class="card">
-          <h2>Cadastrar Cliente</h2>
+          <h2 id="titulo-novo-cliente">Cadastrar Cliente</h2>
           <form id="form-cliente" class="grid-form">
-            <input type="text" id="cli-nome" placeholder="Nome completo" required>
-            <input type="text" id="cli-telefone" placeholder="(81) 99999-9999" maxlength="15" required>
-            <input type="email" id="cli-email" placeholder="E-mail (opcional)">
+            <div class="field-group">
+              <label for="cli-nome">Nome completo</label>
+              <input type="text" id="cli-nome" placeholder="Ex: João Silva" required>
+            </div>
+            <div class="field-group">
+              <label for="cli-telefone">Telefone / WhatsApp</label>
+              <input type="tel" id="cli-telefone" placeholder="(81) 99999-9999" maxlength="15" required>
+            </div>
+            <div class="field-group">
+              <label for="cli-email">E-mail (opcional)</label>
+              <input type="email" id="cli-email" placeholder="cliente@email.com">
+            </div>
             <button type="submit" class="btn btn-primary">Salvar Cliente</button>
           </form>
         </div>
@@ -109,14 +127,22 @@
         </div>
       </section>
 
-      <!-- Aba Equipamentos [US03] -->
-      <section id="tab-equipamentos" class="tab-content hidden">
+      <section id="tab-equipamentos" class="tab-content hidden" aria-labelledby="titulo-novo-equipamento">
         <div class="card">
-          <h2>Cadastrar Equipamento</h2>
+          <h2 id="titulo-novo-equipamento">Cadastrar Equipamento</h2>
           <form id="form-equipamento" class="grid-form">
-            <select id="eq-cliente" required><option value="">Proprietário (Cliente)...</option></select>
-            <input type="text" id="eq-modelo" placeholder="Marca / Modelo (ex: Dell Inspiron 15)" required>
-            <input type="text" id="eq-serie" placeholder="Número de Série" required>
+            <div class="field-group">
+              <label for="eq-cliente">Proprietário (Cliente)</label>
+              <select id="eq-cliente" required><option value="">Selecione o Cliente...</option></select>
+            </div>
+            <div class="field-group">
+              <label for="eq-modelo">Marca / Modelo</label>
+              <input type="text" id="eq-modelo" placeholder="Ex: Dell Inspiron 15" required>
+            </div>
+            <div class="field-group">
+              <label for="eq-serie">Número de Série</label>
+              <input type="text" id="eq-serie" placeholder="Ex: SN-DELL-9981" required>
+            </div>
             <button type="submit" class="btn btn-primary">Salvar Equipamento</button>
           </form>
         </div>
